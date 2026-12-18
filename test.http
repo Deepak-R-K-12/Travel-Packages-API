@@ -1,0 +1,116 @@
+
+### Get all packages
+GET http://localhost:8080/api/packages
+
+
+### Filter by category
+GET http://localhost:8080/api/packages?category=Beach
+
+
+### Filter by minimum price
+GET http://localhost:8080/api/packages?minPricePerPerson=15000
+
+
+### Filter packages with flights
+GET http://localhost:8080/api/packages?includesFlight=false
+
+
+### Sort by price - ascending
+GET http://localhost:8080/api/packages?sort=pricePerPerson&order=asc
+
+### Sort by price - descending
+GET http://localhost:8080/api/packages?sort=pricePerPerson&order=desc
+### Create a package
+
+### Pagination - second package
+GET http://localhost:8080/api/packages?page=2&limit=
+
+### Invalid page test
+GET http://localhost:8080/api/packages?page=0
+
+### Invalid category test
+GET http://localhost:8080/api/packages?category=Food
+
+### Invalid price test
+GET http://localhost:8080/api/packages?minPricePerPerson=abc
+
+### Maximum limit test
+GET http://localhost:8080/api/packages?limit=51
+
+### Non-existent package test
+GET http://localhost:8080/api/packages/999
+
+POST http://localhost:8080/api/packages
+Content-Type: application/json
+
+{
+  "name": "Goa Beach Getaway",
+  "destination": "Goa",
+  "category": "Beach",
+  "pricePerPerson": 18500,
+  "durationDays": 4,
+  "includesFlight": false
+}
+
+
+### Create second package
+POST http://localhost:8080/api/packages
+Content-Type: application/json
+
+{
+  "name": "Ooty Hill Adventure",
+  "destination": "Ooty",
+  "category": "Hill",
+  "pricePerPerson": 12000,
+  "durationDays": 3,
+  "includesFlight": false
+}
+
+
+### Search packages by name
+GET http://localhost:8080/api/packages?search=Ooty
+
+### Pagination - first package only
+GET http://localhost:8080/api/packages?page=1&limit=1
+### Update package
+
+PUT http://localhost:8080/api/packages/1
+Content-Type: application/json
+
+{
+  "name": "Goa Premium Holiday",
+  "destination": "Goa",
+  "category": "Beach",
+  "pricePerPerson": 22000,
+  "durationDays": 5,
+  "includesFlight": true
+}
+
+
+### Partially update package
+PATCH http://localhost:8080/api/packages/1
+Content-Type: application/json
+
+{
+  "pricePerPerson": 25000
+}
+
+
+### Delete package
+DELETE http://localhost:8080/api/packages/1
+
+### Invalid package creation
+POST http://localhost:8080/api/packages
+Content-Type: application/json
+
+{
+  "name": "Test Holiday",
+  "destination": "Chennai",
+  "category": "Beach",
+  "pricePerPerson": -500,
+  "durationDays": 3,
+  "includesFlight": false
+}
+
+### Unknown route test
+GET http://localhost:8080/api/unknown
